@@ -200,6 +200,8 @@ getGEORaw <- function(GEO, destdir = tempdir()) {
 # internal use only. `mode` is accepted for backward compatibility and ignored
 # (the response is streamed to disk in binary). On failure the partial file is
 # removed and a typed `geoquery_download_error` is raised (#170, #173).
+# Returns invisible TRUE with a "source" attribute, "download" or "cache", so
+# callers can record where the file came from (#224).
 downloadFile <- function(url, destfile, mode = "wb", quiet = TRUE,
     timeout = getOption("GEOquery.download.timeout", 300), md5 = NULL) {
   use_cache <- isTRUE(getOption("GEOquery.cache", FALSE))
@@ -210,7 +212,7 @@ downloadFile <- function(url, destfile, mode = "wb", quiet = TRUE,
       file.copy(cached, destfile, overwrite = TRUE)
       if (!quiet) message("Using cached download: ", destfile)
       .verify_md5(destfile, md5)
-      return(invisible(TRUE))
+      return(invisible(structure(TRUE, source = "cache")))
     }
   }
   req <- .geo_request(url, timeout) |>
@@ -245,5 +247,5 @@ downloadFile <- function(url, destfile, mode = "wb", quiet = TRUE,
   if (!quiet) {
     message("File stored at: ", destfile)
   }
-  invisible(TRUE)
+  invisible(structure(TRUE, source = "download"))
 }

@@ -475,15 +475,22 @@ getAndParseGSEMatrices <- function(GEO, destdir, AnnotGPL, getGPL = TRUE, parseC
     for (i in 1:length(b)) {
         message(b[i])
         destfile = file.path(destdir, b[i])
+        url = sprintf("https://ftp.ncbi.nlm.nih.gov/geo/series/%s/%s/matrix/%s",
+            stub, GEO, b[i])
         if (file.exists(destfile)) {
             message(sprintf("Using locally cached version: %s", destfile))
+            source <- "local"
         } else {
-            url = sprintf("https://ftp.ncbi.nlm.nih.gov/geo/series/%s/%s/matrix/%s",
-                stub, GEO, b[i])
-            downloadFile(url, destfile = destfile, mode = "wb")
+            fetched <- downloadFile(url, destfile = destfile, mode = "wb")
+            source <- attr(fetched, "source")
+            if (is.null(source)) source <- "download"
         }
-        ret[[b[i]]] <- parseGSEMatrix(destfile, destdir = destdir, AnnotGPL = AnnotGPL,
+        eset <- parseGSEMatrix(destfile, destdir = destdir, AnnotGPL = AnnotGPL,
             getGPL = getGPL, parseCharacteristics = parseCharacteristics)$eset
+        # Fetch provenance travels with the object (#224).
+        record <- .geo_fetch_record(GEO, destfile, url, source,
+            last_update_date = Biobase::experimentData(eset)@other$last_update_date)
+        ret[[b[i]]] <- .set_geo_metadata_eset(eset, record)
     }
     return(ret)
 }
