@@ -2,9 +2,9 @@
 # Need help debugging build failures? Start at https://github.com/r-lib/actions#where-to-find-help
 on:
   push:
-    branches: [main, devel]
+    branches: [main, devel, 'RELEASE_*']
   pull_request:
-    branches: [main, devel]
+    branches: [main, devel, 'RELEASE_*']
 
 name: R-CMD-check
 
@@ -41,16 +41,17 @@ jobs:
               - 'NEWS.md'
               - '.github/workflows/**'
 
-  # Linux checks run inside the Bioconductor devel container: pre-installed
+  # Linux checks run inside the Bioconductor container: pre-installed
   # system libraries and core Bioconductor packages, binary installs, and no
-  # tag to bump (`:devel` always tracks current Bioconductor devel).
+  # tag to bump (`:devel` always tracks current Bioconductor devel). Pushes
+  # and PRs on a RELEASE_* branch use the matching release image (#234).
   bioc-check:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
-    name: bioc-devel (linux)
+    name: bioc (linux)
     container:
-      image: bioconductor/bioconductor_docker:devel
+      image: bioconductor/bioconductor_docker:${{ startsWith(github.base_ref || github.ref_name, 'RELEASE_') && (github.base_ref || github.ref_name) || 'devel' }}
     steps:
       - uses: actions/checkout@v4
 
