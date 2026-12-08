@@ -44,9 +44,21 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/seandavi/GEOquery/blob/devel/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/seandavi/GEOquery/blob/feat/224-geo-metadata/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.83.1" id="geoquery-2831">GEOquery 2.83.1<a class="anchor" aria-label="anchor" href="#geoquery-2831"></a></h2>
+<div class="section level3">
+<h3 id="new-features-2-83-1">New features<a class="anchor" aria-label="anchor" href="#new-features-2-83-1"></a></h3>
+<ul><li>Objects built from a GSE Series Matrix file now record where the data came from: source URL, whether it was downloaded, copied from the cache or already on disk, file size, md5, the series’ last update date, retrieval time and GEOquery version. Read it with the new <code><a href="../reference/geoMetadata.html">geoMetadata()</a></code> accessor, which works on both <code>SummarizedExperiment</code> and <code>ExpressionSet</code> results. This replaces the proposed JSON fetch receipt; thanks to <a href="https://github.com/SproutSeeds" class="external-link">@SproutSeeds</a>, whose work on <a href="https://github.com/seandavi/GEOquery/issues/231" class="external-link">#231</a> shaped the design (<a href="https://github.com/seandavi/GEOquery/issues/224" class="external-link">#224</a>, <a href="https://github.com/seandavi/GEOquery/issues/221" class="external-link">#221</a>, ADR-0009).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-2-83-1">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-2-83-1"></a></h3>
+<ul><li><p><code><a href="../reference/getGEO.html">getGEO()</a></code> on a Series Matrix file no longer drops the last <code>!Series_</code> header field (often <code>relation</code>) from <code>experimentData()@other</code>.</p></li>
+<li><p><code><a href="../reference/getGEOSuppFiles.html">getGEOSuppFiles()</a></code> and <code><a href="../reference/getGEOSuppFileURL.html">getGEOSuppFileURL()</a></code> now find supplementary files for platforms (GPL). The URL used <code>/geo/platform/</code> instead of NCBI’s <code>/geo/platforms/</code> directory and returned 404 (<a href="https://github.com/seandavi/GEOquery/issues/241" class="external-link">#241</a>, <a href="https://github.com/chenyangsu" class="external-link">@chenyangsu</a>).</p></li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.82.0" id="geoquery-2820">GEOquery 2.82.0<a class="anchor" aria-label="anchor" href="#geoquery-2820"></a></h2>
 <p>Summary of changes since 2.80.0 (Bioconductor 3.23). Entries for each 2.81.x development version below have the details.</p>
