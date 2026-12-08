@@ -34,8 +34,8 @@ test_that("GSE Supplemental file filtering works", {
 })
 
 test_that("GPL supplemental file no-download works", {
-  skip_if_no_integration()
-  res <- getGEOSuppFiles("GPL1073", fetch_files = FALSE)
-  expect_equivalent(ncol(res), 2)
-  expect_gte(nrow(res), 1)
+    skip_if_no_integration()
+    res <- getGEOSuppFiles("GPL1073", fetch_files = FALSE)
+    expect_equivalent(ncol(res), 2)
+    expect_gte(nrow(res), 1)
 })
