@@ -179,6 +179,8 @@ citation("GEOquery")
   : Convert a GDS data structure to a BioConductor data structure
 - [`geoCache()`](http://seandavi.github.io/GEOquery/reference/geoCache.md)
   : GEOquery download cache
+- [`geoMetadata()`](http://seandavi.github.io/GEOquery/reference/geoMetadata.md)
+  : Fetch provenance for a GEO Series Matrix result
 - [`geoSingleCellManifest()`](http://seandavi.github.io/GEOquery/reference/geoSingleCellManifest.md)
   : Inventory the single-cell supplementary files of a GEO Series or
   Sample
