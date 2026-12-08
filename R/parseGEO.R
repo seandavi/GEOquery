@@ -475,15 +475,22 @@ getAndParseGSEMatrices <- function(GEO, destdir, AnnotGPL, getGPL = TRUE, parseC
     for (i in 1:length(b)) {
         message(b[i])
         destfile = file.path(destdir, b[i])
+        url = sprintf("https://ftp.ncbi.nlm.nih.gov/geo/series/%s/%s/matrix/%s",
+            stub, GEO, b[i])
         if (file.exists(destfile)) {
             message(sprintf("Using locally cached version: %s", destfile))
+            source <- "local"
         } else {
-            url = sprintf("https://ftp.ncbi.nlm.nih.gov/geo/series/%s/%s/matrix/%s",
-                stub, GEO, b[i])
-            downloadFile(url, destfile = destfile, mode = "wb")
+            fetched <- downloadFile(url, destfile = destfile, mode = "wb")
+            source <- attr(fetched, "source")
+            if (is.null(source)) source <- "download"
         }
-        ret[[b[i]]] <- parseGSEMatrix(destfile, destdir = destdir, AnnotGPL = AnnotGPL,
+        eset <- parseGSEMatrix(destfile, destdir = destdir, AnnotGPL = AnnotGPL,
             getGPL = getGPL, parseCharacteristics = parseCharacteristics)$eset
+        # Fetch provenance travels with the object (#224).
+        record <- .geo_fetch_record(GEO, destfile, url, source,
+            last_update_date = Biobase::experimentData(eset)@other$last_update_date)
+        ret[[b[i]]] <- .set_geo_metadata_eset(eset, record)
     }
     return(ret)
 }
@@ -511,7 +518,11 @@ parseGSEMatrix <- function(fname, AnnotGPL = FALSE, destdir = tempdir(), getGPL 
     # Convenient VERY fast line reader based on data.table See:
     # https://stackoverflow.com/a/32924981/459633 data read into single character
     # column, so subset to get just text.
-    dat <- data.table::fread(fname, sep = "", encoding = .geo_encoding())[[1]]
+    # header = FALSE: otherwise fread takes the first line as a column name and
+    # the last !Series_ header line is lost (series_header_row_count is one
+    # short).
+    dat <- data.table::fread(fname, sep = "", header = FALSE,
+        encoding = .geo_encoding())[[1]]
 
     ## get the number of !Series lines for header reading
     series_header_row_count <- sum(grepl("^!Series_", dat))

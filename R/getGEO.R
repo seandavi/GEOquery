@@ -229,5 +229,11 @@ as_SummarizedExperiment <- function(eset) {
     if (!methods::is(eset, "ExpressionSet")) {
         stop("'eset' must be an ExpressionSet")
     }
-    SummarizedExperiment::makeSummarizedExperimentFromExpressionSet(eset)
+    se <- SummarizedExperiment::makeSummarizedExperimentFromExpressionSet(eset)
+    # Carry fetch provenance across to the SummarizedExperiment slot (#224).
+    geo <- Biobase::experimentData(eset)@other$geo
+    if (!is.null(geo)) {
+        S4Vectors::metadata(se)$geo <- geo
+    }
+    se
 }
