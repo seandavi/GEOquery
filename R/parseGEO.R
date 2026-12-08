@@ -511,7 +511,11 @@ parseGSEMatrix <- function(fname, AnnotGPL = FALSE, destdir = tempdir(), getGPL 
     # Convenient VERY fast line reader based on data.table See:
     # https://stackoverflow.com/a/32924981/459633 data read into single character
     # column, so subset to get just text.
-    dat <- data.table::fread(fname, sep = "", encoding = .geo_encoding())[[1]]
+    # header = FALSE: otherwise fread takes the first line as a column name and
+    # the last !Series_ header line is lost (series_header_row_count is one
+    # short).
+    dat <- data.table::fread(fname, sep = "", header = FALSE,
+        encoding = .geo_encoding())[[1]]
 
     ## get the number of !Series lines for header reading
     series_header_row_count <- sum(grepl("^!Series_", dat))
