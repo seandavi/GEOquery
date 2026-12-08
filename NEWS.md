@@ -1,6 +1,19 @@
 # GEOquery 2.83.1
 
+## New features
+
+- Objects built from a GSE Series Matrix file now record where the data came
+  from: source URL, whether it was downloaded, copied from the cache or
+  already on disk, file size, md5, the series' last update date, retrieval
+  time and GEOquery version. Read it with the new `geoMetadata()` accessor,
+  which works on both `SummarizedExperiment` and `ExpressionSet` results.
+  This replaces the proposed JSON fetch receipt; thanks to @SproutSeeds,
+  whose work on #231 shaped the design (#224, #221, ADR-0009).
+
 ## Bug fixes
+
+- `getGEO()` on a Series Matrix file no longer drops the last `!Series_`
+  header field (often `relation`) from `experimentData()@other`.
 
 - `getGEOSuppFiles()` and `getGEOSuppFileURL()` now find supplementary files
   for platforms (GPL). The URL used `/geo/platform/` instead of NCBI's
