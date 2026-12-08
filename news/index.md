@@ -2,26 +2,7 @@
 
 ## GEOquery 2.83.1
 
-### New features
-
-- Objects built from a GSE Series Matrix file now record where the data
-  came from: source URL, whether it was downloaded, copied from the
-  cache or already on disk, file size, md5, the series’ last update
-  date, retrieval time and GEOquery version. Read it with the new
-  [`geoMetadata()`](http://seandavi.github.io/GEOquery/reference/geoMetadata.md)
-  accessor, which works on both `SummarizedExperiment` and
-  `ExpressionSet` results. This replaces the proposed JSON fetch
-  receipt; thanks to [@SproutSeeds](https://github.com/SproutSeeds),
-  whose work on [\#231](https://github.com/seandavi/GEOquery/issues/231)
-  shaped the design
-  ([\#224](https://github.com/seandavi/GEOquery/issues/224),
-  [\#221](https://github.com/seandavi/GEOquery/issues/221), ADR-0009).
-
 ### Bug fixes
-
-- [`getGEO()`](http://seandavi.github.io/GEOquery/reference/getGEO.md)
-  on a Series Matrix file no longer drops the last `!Series_` header
-  field (often `relation`) from `experimentData()@other`.
 
 - [`getGEOSuppFiles()`](http://seandavi.github.io/GEOquery/reference/getGEOSuppFiles.md)
   and
