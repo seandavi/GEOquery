@@ -1,3 +1,11 @@
+# GEOquery 2.83.1
+
+## Bug fixes
+
+- `getGEOSuppFiles()` and `getGEOSuppFileURL()` now find supplementary files
+  for platforms (GPL). The URL used `/geo/platform/` instead of NCBI's
+  `/geo/platforms/` directory and returned 404 (#241, @chenyangsu).
+
 # GEOquery 2.82.0
 
 Summary of changes since 2.80.0 (Bioconductor 3.23). Entries for each 2.81.x

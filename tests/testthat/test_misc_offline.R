@@ -48,7 +48,11 @@ test_that("getGEOSuppFileURL() builds correct FTP URLs", {
     )
     expect_equal(
         getGEOSuppFileURL("GPL570"),
-        "https://ftp.ncbi.nlm.nih.gov/geo/platform/GPLnnn/GPL570/suppl/"
+        "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL570/suppl/"
+    )
+    expect_equal(
+        getGEOSuppFileURL("GPL1073"),
+        "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL1nnn/GPL1073/suppl/"
     )
 })
 

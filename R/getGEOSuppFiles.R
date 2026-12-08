@@ -56,7 +56,7 @@ getGEOSuppFileURL <- function(GEO) {
             GEO)
     }
     if (geotype == "GPL") {
-        url <- sprintf("https://ftp.ncbi.nlm.nih.gov/geo/platform/%s/%s/suppl/", stub,
+        url <- sprintf("https://ftp.ncbi.nlm.nih.gov/geo/platforms/%s/%s/suppl/", stub,
             GEO)
     }
     return(url)
