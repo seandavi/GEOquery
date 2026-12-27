@@ -1,8 +1,10 @@
 # Extract filename from a GEO download URL
 
 This function extracts the filename from a GEO download URL. The
-filename is expected to be a query parameter called "file". If the query
-parameter is not found, the function returns NULL.
+filename is either a query parameter called "file" (web download links)
+or the last part of the path (FTP links, which NCBI has used on the
+download page since late 2026). If neither is found, the function
+returns NULL.
 
 ## Usage
 

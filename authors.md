@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/seandavi/GEOquery/blob/devel/inst/CITATION)
+[`inst/CITATION`](https://github.com/seandavi/GEOquery/blob/fix/release-3.24-rnaseq-ftp-links/inst/CITATION)
 
 Davis S, Meltzer P (2007). “GEOquery: a bridge between the Gene
 Expression Omnibus (GEO) and BioConductor.” *Bioinformatics*, **14**,
