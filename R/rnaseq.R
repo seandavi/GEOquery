@@ -89,8 +89,10 @@ getRNAQuantAnnotationURL <- function(links) {
 #' Extract filename from a GEO download URL
 #'
 #' This function extracts the filename from a GEO download URL.
-#' The filename is expected to be a query parameter called "file".
-#' If the query parameter is not found, the function returns NULL.
+#' The filename is either a query parameter called "file" (web download
+#' links) or the last part of the path (FTP links, which NCBI has used on the
+#' download page since late 2026). If neither is found, the function
+#' returns NULL.
 #'
 #' The idea is to use this function to extract filenames that
 #' contain important metadata from the GEO RNA-seq quantification.
@@ -121,6 +123,9 @@ extractFilenameFromDownloadURL <- function(url) {
     if ("file" %in% names(parsed$query)) {
       fname <- parsed$query$file
     }
+  }
+  if (is.null(fname) && grepl("\\.gz$", parsed$path)) {
+    fname <- basename(parsed$path)
   }
   fname
 }
@@ -190,7 +195,7 @@ readRNAQuantAnnotation <- function(link) {
   # when it exists (currently human only); otherwise downloadFile() rejects
   # the bot-check page with a clear error (#230).
   fname <- extractFilenameFromDownloadURL(link)
-  if (!is.null(fname)) {
+  if (!is.null(fname) && !startsWith(link, "https://ftp.")) {
     ftp <- paste0("https://ftp.ncbi.nlm.nih.gov/geo/rnaseq_counts/annot/", fname)
     resp <- .geo_request(ftp) |>
       httr2::req_method("HEAD") |>
