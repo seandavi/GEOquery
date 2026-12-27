@@ -1,3 +1,11 @@
+# GEOquery 2.82.1
+
+## Bug fixes
+
+- `getRNASeqQuantGenomeInfo()` returns the genome build and species again, and
+  `getRNASeqData()` records them in `metadata()$genomeInfo`. Both had been
+  `NULL` since NCBI changed the GEO download page to link to its FTP site.
+
 # GEOquery 2.82.0
 
 Summary of changes since 2.80.0 (Bioconductor 3.23). Entries for each 2.81.x
