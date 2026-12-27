@@ -55,6 +55,22 @@ test_that("urlExtractRNASeqQuantGenomeInfo() parses genome build and species", {
   expect_equal(info[["fname"]], "Human.GRCh38.p13.annot.tsv.gz")
 })
 
+test_that("genome info is found when the download page links to FTP", {
+  # In late 2026 NCBI changed the download page to link straight to the FTP
+  # files. With no `file=` parameter, genome info silently became NULL.
+  page <- httr2::response(200, body = charToRaw(paste0(
+    "<html><body><a href='https://ftp.ncbi.nlm.nih.gov/geo/rnaseq_counts/",
+    "annot/Human.GRCh38.p13.annot.tsv.gz'>annot</a></body></html>"
+  )))
+  info <- httr2::with_mocked_responses(
+    function(req) page, GEOquery:::getRNASeqQuantGenomeInfo("GSE83322")
+  )
+  expect_equal(info, c(
+    genome_build = "GRCh38.p13", species = "Human",
+    fname = "Human.GRCh38.p13.annot.tsv.gz"
+  ))
+})
+
 test_that("urlExtractRNASeqQuantGenomeInfo() returns NULL for missing input", {
   expect_null(GEOquery:::urlExtractRNASeqQuantGenomeInfo(character(0)))
   no_file_url <- "https://www.ncbi.nlm.nih.gov/geo/download/?acc=GSE164073"
