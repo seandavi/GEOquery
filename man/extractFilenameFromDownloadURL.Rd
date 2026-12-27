@@ -14,8 +14,10 @@ A character vector with the filename
 }
 \description{
 This function extracts the filename from a GEO download URL.
-The filename is expected to be a query parameter called "file".
-If the query parameter is not found, the function returns NULL.
+The filename is either a query parameter called "file" (web download
+links) or the last part of the path (FTP links, which NCBI has used on the
+download page since late 2026). If neither is found, the function
+returns NULL.
 }
 \details{
 The idea is to use this function to extract filenames that
