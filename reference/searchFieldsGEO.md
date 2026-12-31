@@ -24,13 +24,13 @@ their properties are in columns.
 # \donttest{
 searchFieldsGEO()
 #>    Name     FullName  Description TermCount IsDate IsNumerical SingleToken
-#> 1   ALL   All Fields All term....  50246375      N           N           N
+#> 1   ALL   All Fields All term....  50258465      N           N           N
 #> 2   UID          UID Unique n....         0      N           Y           Y
 #> 3  FILT       Filter Limits t....        71      N           N           Y
-#> 4  ORGN     Organism exploded....     80417      N           N           Y
-#> 5  ACCN GEO Acce.... accessio....  21577293      N           N           Y
-#> 6  TITL        Title Words in....  10975227      N           N           Y
-#> 7  DESC  Description Text fro....  12248723      N           N           Y
+#> 4  ORGN     Organism exploded....     80497      N           N           Y
+#> 5  ACCN GEO Acce.... accessio....  21582018      N           N           Y
+#> 6  TITL        Title Words in....  10977819      N           N           Y
+#> 7  DESC  Description Text fro....  12252928      N           N           Y
 #> 8  SFIL Suppleme.... Suppleme....       255      N           N           Y
 #> 9  ETYP   Entry Type Entry ty....         4      N           N           Y
 #> 10 STYP  Sample Type  Sample type         9      N           N           Y
@@ -38,22 +38,22 @@ searchFieldsGEO()
 #> 12 PTYP Platform.... Platform....        17      N           N           Y
 #> 13 GTYP DataSet Type type of ....        27      N           N           Y
 #> 14 NSAM Number o.... Number o....      2194      N           Y           Y
-#> 15  SRC Sample S.... sample s....    476973      N           N           Y
-#> 16 AUTH       Author author o....   1424323      N           N           Y
-#> 17 INST Submitte.... institut....     27762      N           N           Y
+#> 15  SRC Sample S.... sample s....    477031      N           N           Y
+#> 16 AUTH       Author author o....   1424577      N           N           Y
+#> 17 INST Submitte.... institut....     27774      N           N           Y
 #> 18 NPRO Number o.... number o....      7293      N           Y           Y
 #> 19 SSTP Subset V.... subset v....        24      N           N           Y
 #> 20 SSDE Subset D.... subset d....      7535      N           N           Y
 #> 21 GEID Reporter.... name or ....   2840498      N           N           Y
-#> 22 PDAT Publicat.... publicat....      8864      Y           N           Y
-#> 23 UDAT  Update Date         date      7981      Y           N           Y
+#> 22 PDAT Publicat.... publicat....      8869      Y           N           Y
+#> 23 UDAT  Update Date         date      7986      Y           N           Y
 #> 24 TAGL   Tag Length Tag/Sign....         9      N           N           Y
-#> 25 RGSE Related .... Related ....     31501      N           N           Y
-#> 26 RGPL Related .... Related ....    308527      N           N           Y
-#> 27 MESH   MeSH Terms Medical ....     17937      N           N           Y
+#> 25 RGSE Related .... Related ....     31504      N           N           Y
+#> 26 RGPL Related .... Related ....    308662      N           N           Y
+#> 27 MESH   MeSH Terms Medical ....     17938      N           N           Y
 #> 28 PROJ      Project      Project        10      N           N           Y
-#> 29 ATNM Attribut.... Attribut....     51525      N           N           Y
-#> 30 ATTR    Attribute    Attribute   2965709      N           N           Y
+#> 29 ATNM Attribut.... Attribut....     51549      N           N           Y
+#> 30 ATTR    Attribute    Attribute   2966359      N           N           Y
 #> 31 PROP   Properties   Properties         3      N           N           Y
 #>    Hierarchy IsHidden
 #> 1          N        N

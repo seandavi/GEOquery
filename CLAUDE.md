@@ -1,7 +1,7 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working
-with code in this repository.
+This file provides guidance to coding agents working with code in this
+repository. `CLAUDE.md` is a symlink to it.
 
 ## What this is
 
@@ -67,9 +67,13 @@ base/recommended packages). Setup that works here:
   (devtools::test sets `NOT_CRAN` for you; raw `testthat::test_*` does
   not).
 
-Full checks (match CI in `.github/workflows/R-CMD-check.yaml`):
+Full checks. `just check` runs `R CMD check` with the arguments CI uses
+(`.github/workflows/R-CMD-check.yaml`); CI does not run BiocCheck or
+lintr.
 
 ``` sh
+just check
+# or by hand
 R CMD build .
 R CMD check GEOquery_*.tar.gz
 Rscript -e 'BiocCheck::BiocCheck()'   # Bioconductor-specific checks
@@ -79,14 +83,16 @@ Rscript -e 'lintr::lint_package()'    # config in .lintr
 Docker dev environment: `Dockerfile` builds on
 `bioconductor/bioconductor_docker:devel`.
 
-### Important: tests hit the live network
+### Important: some tests hit the live network
 
-The testthat suite makes real HTTP calls to NCBI GEO FTP/CGI endpoints —
-there are no recorded fixtures. Tests download specific accessions
-(e.g. GSE/GSM/GPL/GDS IDs) and assert on parsed structure. Failures may
-reflect NCBI outages or GEO-side format changes, not code regressions.
-When a parsing bug is reported it is usually tied to a specific
-accession; reproduce with `getGEO("GSExxxxx")` against the real record.
+Offline tests use synthetic inputs and `tests/testthat/fixtures/`.
+Network tests are gated (`tests/testthat/helper-integration.R`,
+`helper-network.R`) and make real HTTP calls to NCBI GEO FTP/CGI
+endpoints. They download specific accessions (e.g. GSE/GSM/GPL/GDS IDs)
+and assert on parsed structure. Failures may reflect NCBI outages or
+GEO-side format changes, not code regressions. When a parsing bug is
+reported it is usually tied to a specific accession; reproduce with
+`getGEO("GSExxxxx")` against the real record.
 
 ## Architecture
 

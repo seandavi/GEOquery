@@ -1,5 +1,6 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>http://seandavi.github.io/GEOquery/404.html</loc></url>
+<url><loc>http://seandavi.github.io/GEOquery/AGENTS.html</loc></url>
 <url><loc>http://seandavi.github.io/GEOquery/CLAUDE.html</loc></url>
 <url><loc>http://seandavi.github.io/GEOquery/CODE_OF_CONDUCT.html</loc></url>
 <url><loc>http://seandavi.github.io/GEOquery/CONTRIBUTING.html</loc></url>
@@ -31,6 +32,7 @@
 <url><loc>http://seandavi.github.io/GEOquery/reference/coercion.html</loc></url>
 <url><loc>http://seandavi.github.io/GEOquery/reference/extractFilenameFromDownloadURL.html</loc></url>
 <url><loc>http://seandavi.github.io/GEOquery/reference/geoCache.html</loc></url>
+<url><loc>http://seandavi.github.io/GEOquery/reference/geoMetadata.html</loc></url>
 <url><loc>http://seandavi.github.io/GEOquery/reference/geoSingleCellManifest.html</loc></url>
 <url><loc>http://seandavi.github.io/GEOquery/reference/geoSingleCellUnits.html</loc></url>
 <url><loc>http://seandavi.github.io/GEOquery/reference/geoToSRA.html</loc></url>
